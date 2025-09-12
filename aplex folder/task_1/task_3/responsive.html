@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 3 - Quiz & API</title>
+  <style>
+    body { background:#f1f5f9; font-family:sans-serif; margin:0; padding:24px;}
+    .quiz, .api-demo { background: #fff; border-radius: 12px; box-shadow:0 2px 8px #aaa; margin-bottom:24px; padding:20px;}
+    .question { font-weight:bold; }
+    .quiz button, .api-demo button { margin-top:10px; background:#007e6a; color:#fff; border:none; padding:7px 18px; border-radius:6px; cursor:pointer;}
+    @media(max-width:700px) {
+      .quiz, .api-demo { padding:10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz">
+    <h2>Mini JavaScript Quiz</h2>
+    <div id="quizCont">
+      <div class="question">1. What does HTML stand for?</div>
+      <input type="radio" name="q1" value="0">Hyper Trainer Marking Language<br>
+      <input type="radio" name="q1" value="1">Hyper Text Markup Language<br>
+      <button onclick="quizSubmit()">Submit</button>
+      <div id="quizResult" style="margin-top:12px;"></div>
+    </div>
+  </div>
+  <div class="api-demo">
+    <h2>Fetch a Random Joke (API)</h2>
+    <button onclick="getJoke()">Get Joke</button>
+    <div id="jokeText" style="margin-top:12px;font-size:1.1em;"></div>
+  </div>
+  <script>
+    function quizSubmit() {
+      var ans = document.querySelector('input[name="q1"]:checked');
+      document.getElementById('quizResult').textContent = (ans && ans.value == "1") ?
+        "Correct!" : "Try again!";
+    }
+    function getJoke() {
+      document.getElementById('jokeText').textContent = 'Loading...';
+      fetch('https://icanhazdadjoke.com/', { headers: { 'Accept': 'application/json' }})
+        .then(r => r.json())
+        .then(data => document.getElementById('jokeText').textContent = data.joke)
+        .catch(() => document.getElementById('jokeText').textContent = "Couldn't load joke.");
+    }
+  </script>
+</body>
+</html>
