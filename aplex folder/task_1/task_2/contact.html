@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 2 - Contact & To-Do</title>
+  <style>
+    body { font-family:sans-serif; margin:20px; }
+    .container { display:flex; flex-wrap:wrap; gap:40px; }
+    form { background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 8px #aaa; flex:1 1 300px; max-width:350px; }
+    label { display:block; margin-top:10px; }
+    input { width:92%; padding:5px; margin-bottom:6px;}
+    .todo { flex:1 1 260px; max-width:300px; background:#f7f7ff; border-radius:10px; padding:22px;}
+    .todo input, .todo button { padding:6px; }
+    ul { list-style:none; padding:0; }
+    ul li { background:#d9f3ef; margin:6px 0; padding:8px 12px; border-radius:6px; display:flex; justify-content:space-between; }
+    @media (max-width:600px) {
+      .container { flex-direction:column; gap:20px; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Contact Form</h2>
+  <div class="container">
+    <form id="contactform">
+      <label>Name: <input type="text" id="name" required></label>
+      <label>Email: <input type="email" id="email" required></label>
+      <button type="submit">Submit</button>
+      <div id="formmsg" style="color:#d32f2f; margin-top:10px;"></div>
+    </form>
+    <div class="todo">
+      <h3>To-Do List</h3>
+      <input type="text" id="taskinp" placeholder="Add new task">
+      <button onclick="addTask()">Add</button>
+      <ul id="todoList"></ul>
+    </div>
+  </div>
+  <script>
+    // Form Validation
+    document.getElementById('contactform').onsubmit = function(e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value;
+      var email = document.getElementById('email').value;
+      var msg = '';
+      if (!name) msg = 'Name is required.';
+      else if (!email.match(/^\S+@\S+\.\S+$/)) msg = 'Invalid email address.';
+      else msg = 'Form submitted successfully!';
+      document.getElementById('formmsg').textContent = msg;
+    };
+
+    // To-Do List
+    function addTask() {
+      var task = document.getElementById('taskinp').value;
+      if (task) {
+        var li = document.createElement('li');
+        li.innerHTML = task + ' <button onclick="removeTask(this)">Remove</button>';
+        document.getElementById('todoList').appendChild(li);
+        document.getElementById('taskinp').value = '';
+      }
+    }
+    function removeTask(btn) {
+      btn.parentNode.remove();
+    }
+  </script>
+</body>
+</html>
